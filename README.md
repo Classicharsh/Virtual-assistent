@@ -6,21 +6,21 @@ Harsh AI Assistant is a premium, futuristic AI Voice and Text Assistant. It is b
 
 ---
 
-## 🌟 Key Features
+##  Key Features
 
-*   **🗣️ Voice UI Integration**: Fully integrated with SpeechRecognition and SpeechSynthesis APIs for interactive conversation, complete with equalizer audio bars.
-*   **🤖 Mode Switching**:
+*   ** Voice UI Integration**: Fully integrated with SpeechRecognition and SpeechSynthesis APIs for interactive conversation, complete with equalizer audio bars.
+*   ** Mode Switching**:
     *   **General Assistant**: Answers concepts, drafts emails, tell jokes, and provides code helpers.
     *   **Job Helper**: Tailors HR outreach, cold emails, LinkedIn connection requests, STAR behavioral interview practice, and resume action-verb reviews.
-*   **📋 Task Manager Page**: A dedicated page for listing, filtering, adding, completing, and deleting tasks. It is fully integrated with voice controls (e.g. *“remind me to apply for jobs”* automatically logs it and alerts the user).
-*   **👁️ AI Vision Analyzer**: Dedicated drag-and-drop screen to upload screenshots/images and analyze them with Gemini Vision (`gemini-2.5-flash`).
-*   **💾 Local Storage Persistence**: Chat history, memory vault, tasks, and settings are saved automatically in `localStorage`.
-*   **🍞 Glassmorphic Toast Notifications**: Temporary slide-in alerts giving visual confirmation for voice actions, setting modifications, and backend responses.
-*   **📱 Responsive Mobile Drawer**: Complete slide-over drawer layout with dimmed backdrop overlays for mobile viewports.
+*   ** Task Manager Page**: A dedicated page for listing, filtering, adding, completing, and deleting tasks. It is fully integrated with voice controls (e.g. *“remind me to apply for jobs”* automatically logs it and alerts the user).
+*    AI Vision Analyzer**: Dedicated drag-and-drop screen to upload screenshots/images and analyze them with Gemini Vision (`gemini-2.5-flash`).
+*    Local Storage Persistence**: Chat history, memory vault, tasks, and settings are saved automatically in `localStorage`.
+*    Glassmorphic Toast Notifications**: Temporary slide-in alerts giving visual confirmation for voice actions, setting modifications, and backend responses.
+*    Responsive Mobile Drawer**: Complete slide-over drawer layout with dimmed backdrop overlays for mobile viewports.
 
 ---
 
-## 📁 Clean Folder Structure
+  Clean Folder Structure
 
 ```
 virtual Assistent/
@@ -56,10 +56,9 @@ virtual Assistent/
 ```
 
 ---
+🛠️ Step-by-Step Setup Guide
 
-## 🛠️ Step-by-Step Setup Guide
-
-### Prerequisites
+ Prerequisites
 - Node.js (version 18 or above recommended)
 - Web browser with SpeechRecognition support (Google Chrome or Microsoft Edge recommended)
 
@@ -98,7 +97,7 @@ virtual Assistent/
 
 ---
 
-### Step 2: Start the Frontend Application
+ Step 2: Start the Frontend Application
 
 1. Open a new terminal tab/window and navigate to the frontend directory:
    ```bash
@@ -123,8 +122,7 @@ virtual Assistent/
    ```
 
 ---
-
-## 🗣️ Supported Voice / Chat Commands
+ 🗣️ Supported Voice / Chat Commands
 
 Here are sample prompt patterns that Harsh AI Assistant will intercept and process dynamically:
 
