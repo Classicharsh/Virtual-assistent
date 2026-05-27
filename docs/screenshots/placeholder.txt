@@ -1,0 +1,6 @@
+Place application screenshots here for documentation.
+Recommended images:
+1. main_landing_page.png - general AI and job helper landing screen.
+2. task_manager_view.png - dynamic visual task manager grid.
+3. ai_vision_view.png - screenshot or image analyzer.
+4. settings_modal.png - voice parameters and UI configuration controls.

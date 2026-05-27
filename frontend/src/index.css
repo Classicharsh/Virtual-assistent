@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────────── */
+:root {
+  --accent-rgb: 99, 102, 241;      /* indigo-500 */
+  --accent2-rgb: 168, 85, 247;     /* purple-500 */
+  --glow: rgba(99, 102, 241, 0.45);
+  --glow2: rgba(168, 85, 247, 0.35);
+  --bg-deep: #03040a;
+}
+
+.theme-cyan   { --accent-rgb: 6, 182, 212;   --accent2-rgb: 99, 102, 241;   --glow: rgba(6,182,212,0.4); }
+.theme-purple { --accent-rgb: 168, 85, 247;  --accent2-rgb: 236, 72, 153;   --glow: rgba(168,85,247,0.4); }
+.theme-emerald{ --accent-rgb: 16, 185, 129;  --accent2-rgb: 6, 182, 212;    --glow: rgba(16,185,129,0.4); }
+.theme-rose   { --accent-rgb: 244, 63, 94;   --accent2-rgb: 251, 146, 60;   --glow: rgba(244,63,94,0.4); }
+
+/* ─── Base ──────────────────────────────────────────── */
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    @apply bg-[#03040a] text-slate-100 antialiased overflow-hidden;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99,102,241,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 110%, rgba(168,85,247,0.06) 0%, transparent 60%);
+  }
+  code, pre { font-family: 'JetBrains Mono', monospace; }
+}
+
+/* ─── Accent Utilities ──────────────────────────────── */
+.text-accent          { color: rgb(var(--accent-rgb)); }
+.bg-accent            { background: rgb(var(--accent-rgb)); }
+.bg-accent-dim        { background: rgba(var(--accent-rgb), 0.1); }
+.border-accent        { border-color: rgb(var(--accent-rgb)); }
+.border-accent-dim    { border-color: rgba(var(--accent-rgb), 0.25); }
+.shadow-accent        { box-shadow: 0 0 28px 0 var(--glow); }
+.shadow-accent-lg     { box-shadow: 0 0 50px 4px var(--glow); }
+
+.text-accent-gradient {
+  background: linear-gradient(135deg, rgb(var(--accent-rgb)) 0%, rgb(var(--accent2-rgb)) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.bg-accent-gradient {
+  background: linear-gradient(135deg, rgb(var(--accent-rgb)) 0%, rgb(var(--accent2-rgb)) 100%);
+}
+
+/* ─── Glass Morphism ────────────────────────────────── */
+.glass {
+  background: rgba(8, 10, 22, 0.55);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+}
+.glass-card {
+  background: rgba(12, 14, 28, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-card:hover {
+  background: rgba(18, 22, 42, 0.6);
+  border-color: rgba(var(--accent-rgb), 0.18);
+  transform: translateY(-1px);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb), 0.4); }
+
+/* ─── Animations ────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeInUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes slideInRight {
+  from { transform: translateX(110%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+.animate-slide-in-right { animation: slideInRight 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 18px 2px var(--glow); transform: scale(1); }
+  50%       { box-shadow: 0 0 38px 8px var(--glow); transform: scale(1.04); }
+}
+.animate-pulse-glow { animation: pulseGlow 2.2s ease-in-out infinite; }
+
+@keyframes listeningRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7), 0 0 20px 2px rgba(239,68,68,0.35); transform: scale(1); }
+  50%       { box-shadow: 0 0 0 10px rgba(239,68,68,0), 0 0 40px 8px rgba(239,68,68,0.55); transform: scale(1.05); }
+}
+.animate-listening { animation: listeningRing 1.3s ease-in-out infinite; }
+
+@keyframes activatedRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(168,85,247,0.8), 0 0 30px 4px rgba(168,85,247,0.5); }
+  50%       { box-shadow: 0 0 0 12px rgba(168,85,247,0), 0 0 55px 12px rgba(168,85,247,0.65); }
+}
+.animate-activated { animation: activatedRing 1s ease-in-out infinite; }
+
+@keyframes speakingWave {
+  0%, 100% { box-shadow: 0 0 18px 3px rgba(var(--accent2-rgb), 0.5); transform: scale(1); }
+  50%       { box-shadow: 0 0 42px 10px rgba(var(--accent2-rgb), 0.7); transform: scale(1.06); }
+}
+.animate-speaking { animation: speakingWave 1.6s ease-in-out infinite; }
+
+/* Streaming text cursor blink */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.streaming-cursor::after {
+  content: '▋';
+  color: rgb(var(--accent-rgb));
+  animation: cursorBlink 0.8s step-end infinite;
+  margin-left: 1px;
+}
+
+/* ─── Equalizer Bars ────────────────────────────────── */
+.eq-bar {
+  width: 3px;
+  border-radius: 2px;
+  background: rgb(var(--accent-rgb));
+  animation: eqBounce 0.9s ease-in-out infinite alternate;
+}
+.eq-bar.red { background: #ef4444; }
+
+@keyframes eqBounce {
+  0%   { height: 4px;  opacity: 0.5; }
+  100% { height: 26px; opacity: 1; }
+}
+.eq-bar:nth-child(1) { animation-delay: 0s;    height: 8px; }
+.eq-bar:nth-child(2) { animation-delay: 0.1s;  height: 14px; }
+.eq-bar:nth-child(3) { animation-delay: 0.22s; height: 22px; }
+.eq-bar:nth-child(4) { animation-delay: 0.05s; height: 10px; }
+.eq-bar:nth-child(5) { animation-delay: 0.18s; height: 24px; }
+.eq-bar:nth-child(6) { animation-delay: 0.32s; height: 12px; }
+.eq-bar:nth-child(7) { animation-delay: 0.14s; height: 18px; }
+.eq-bar:nth-child(8) { animation-delay: 0.28s; height: 8px;  }
+
+/* ─── Token stream reveal ───────────────────────────── */
+@keyframes tokenReveal {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.token-word {
+  display: inline;
+  animation: tokenReveal 0.12s ease-out forwards;
+}
+
+/* ─── Orb / status indicator ────────────────────────── */
+.status-orb {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  transition: all 0.4s ease;
+}
+
+/* ─── Glowing Orb & Waveform Animations ────────────── */
+@keyframes orbGlow {
+  0%, 100% { box-shadow: 0 0 20px 4px var(--glow); transform: scale(1); filter: brightness(1); }
+  50%       { box-shadow: 0 0 45px 12px var(--glow); transform: scale(1.08); filter: brightness(1.2); }
+}
+.glowing-listening-orb {
+  animation: orbGlow 2s ease-in-out infinite;
+  background: radial-gradient(circle, rgb(var(--accent-rgb)) 0%, rgb(var(--accent2-rgb)) 100%);
+}
+
+@keyframes waveBlink {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.waveform-bar {
+  width: 4px;
+  height: 24px;
+  background: linear-gradient(to top, rgb(var(--accent-rgb)), rgb(var(--accent2-rgb)));
+  border-radius: 2px;
+  transform-origin: center;
+  animation: waveBlink 1s ease-in-out infinite;
+  transition: height 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.waveform-bar:nth-child(2) { animation-delay: 0.15s; }
+.waveform-bar:nth-child(3) { animation-delay: 0.3s; }
+.waveform-bar:nth-child(4) { animation-delay: 0.45s; }
+.waveform-bar:nth-child(5) { animation-delay: 0.6s; }
+
+/* ─── AI Orb Fullscreen Visual States ───────────────── */
+@keyframes orbBreathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 35px 5px rgba(6, 182, 212, 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 0 55px 15px rgba(99, 102, 241, 0.6); }
+}
+
+@keyframes orbMorph {
+  0% { border-radius: 50% 50% 50% 50%; }
+  25% { border-radius: 42% 58% 48% 52%; }
+  50% { border-radius: 48% 42% 58% 42%; }
+  75% { border-radius: 58% 48% 42% 50%; }
+  100% { border-radius: 50% 50% 50% 50%; }
+}
+
+@keyframes orbSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.orb-idle {
+  background: radial-gradient(circle at 35% 35%, #22d3ee, #0284c7, #0f172a 85%);
+  animation: orbBreathe 4s ease-in-out infinite;
+  box-shadow: 0 0 30px 4px rgba(6, 182, 212, 0.4);
+}
+
+.orb-listening {
+  background: radial-gradient(circle at 35% 35%, #ef4444, #f43f5e, #881337 85%);
+  animation: orbBreathe 1.5s ease-in-out infinite;
+  box-shadow: 0 0 45px 8px rgba(239, 68, 68, 0.5);
+}
+
+.orb-activated {
+  background: radial-gradient(circle at 35% 35%, #c084fc, #a855f7, #581c87 85%);
+  animation: orbBreathe 0.8s ease-in-out infinite;
+  box-shadow: 0 0 55px 12px rgba(168, 85, 247, 0.7);
+}
+
+.orb-processing {
+  background: radial-gradient(circle at 35% 35%, #a855f7, #6366f1, #312e81 85%);
+  animation: orbSpin 3s linear infinite, orbBreathe 2s ease-in-out infinite;
+  box-shadow: 0 0 45px 10px rgba(99, 102, 241, 0.6);
+}
+
+.orb-speaking {
+  background: radial-gradient(circle at 35% 35%, #ec4899, #d946ef, #701a75 85%);
+  animation: orbMorph 3.5s ease-in-out infinite, orbBreathe 1.8s ease-in-out infinite;
+  box-shadow: 0 0 50px 12px rgba(217, 70, 239, 0.6);
+}
+
+.animate-spin-slow {
+  animation: orbSpin 8s linear infinite;
+}
+

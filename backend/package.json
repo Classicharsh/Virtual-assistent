@@ -1,0 +1,25 @@
+{
+  "name": "harsh-ai-assistant-backend",
+  "version": "1.0.0",
+  "description": "Backend server for Harsh AI Assistant",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "@deepgram/sdk": "^5.3.0",
+    "@google/generative-ai": "^0.21.0",
+    "@supabase/supabase-js": "^2.106.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "elevenlabs": "^1.59.0",
+    "express": "^4.19.2",
+    "openai": "^6.39.0",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
